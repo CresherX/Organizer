@@ -8,7 +8,6 @@ def _connect():
 
 
 def init_db():
-    """Создаёт таблицу note, если её ещё нет."""
     conn = _connect()
     cursor = conn.cursor()
     cursor.execute("""
@@ -26,7 +25,6 @@ def init_db():
 
 
 def get_notes(in_trashcan, query=""):
-    """Все заметки раздела; query — необязательный поиск через LIKE."""
     conn = _connect()
     cursor = conn.cursor()
     if query:
@@ -50,7 +48,6 @@ def get_notes(in_trashcan, query=""):
 
 
 def get_note(note_id):
-    """Одна заметка по id или None."""
     conn = _connect()
     cursor = conn.cursor()
     cursor.execute(
@@ -64,7 +61,6 @@ def get_note(note_id):
 
 
 def add_note(title, desc, created_at, redacted_at, in_trashcan=0):
-    """Новая заметка; возвращает её id."""
     conn = _connect()
     cursor = conn.cursor()
     cursor.execute(
@@ -79,7 +75,6 @@ def add_note(title, desc, created_at, redacted_at, in_trashcan=0):
 
 
 def update_note(note_id, title, desc, redacted_at):
-    """Перезаписывает заголовок, текст и время изменения."""
     conn = _connect()
     cursor = conn.cursor()
     cursor.execute(
@@ -91,7 +86,6 @@ def update_note(note_id, title, desc, redacted_at):
 
 
 def set_trashcan(note_id, value):
-    """Переносит заметку в корзину (1) или возвращает из неё (0)."""
     conn = _connect()
     cursor = conn.cursor()
     cursor.execute("UPDATE note SET in_trashcan = ? WHERE id = ?", (value, note_id))
@@ -100,7 +94,6 @@ def set_trashcan(note_id, value):
 
 
 def count_notes(in_trashcan):
-    """Сколько заметок в разделе."""
     conn = _connect()
     cursor = conn.cursor()
     cursor.execute("SELECT COUNT(*) FROM note WHERE in_trashcan = ?", (in_trashcan,))
